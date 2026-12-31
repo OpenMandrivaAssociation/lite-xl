@@ -1,6 +1,6 @@
 Name: lite-xl
 Version: 2.1.8
-Release: 2
+Release: 3
 Group:   Applications/Editors
 License: MIT and OFL
 Summary: A lightweight text editor written in Lua, adapted from
@@ -11,7 +11,7 @@ BuildSystem:   meson
 BuildOption:   -Duse_system_lua=true
 
 BuildRequires: llvm
-BuildRequires: (pkgconfig(lua) >= 5.4 with pkgconfig(lua) < 5.5)
+BuildRequires: pkgconfig(lua) >= 5.5
 BuildRequires: pkgconfig(libpcre2-8)
 BuildRequires: pkgconfig(freetype2)
 BuildRequires: pkgconfig(sdl3)
