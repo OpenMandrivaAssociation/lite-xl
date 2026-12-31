@@ -31,6 +31,10 @@ improve the quality of font rendering, and reduce CPU usage.
 # upstream fix - https://github.com/lite-xl/lite-xl/issues/2209#issuecomment-4022509459
 lite-xl-2-fix-freetype2-render-bug.patch
 
+%prep -a
+# Lua 5.5 removed lua_assert from the public headers. utf8.c still calls it.
+sed -i 's|#include <lualib.h>|#include <lualib.h>\n#ifndef lua_assert\n#define lua_assert(c) ((void)0)\n#endif|' src/api/utf8.c
+
 %check -p
 desktop-file-validate %{buildroot}%{_datadir}/applications/org.lite_xl.lite_xl.desktop
 
